@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>POS Printer Demo</title>
+  <style>
+    body { font-family: Arial, Helvetica, sans-serif; margin: 24px; }
+    .container { max-width: 640px; margin: 0 auto; }
+    button { padding: 10px 16px; font-size: 16px; cursor: pointer; }
+    pre { background: #f5f5f5; padding: 12px; border-radius: 6px; }
+    label { display: block; margin-top: 16px; }
+    input, textarea { width: 100%; padding: 8px; }
+  </style>
+  <script defer src="renderer.js"></script>
+  <!-- Required for Electron 20+ when using contextIsolation -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'" />
+  <meta http-equiv="Cross-Origin-Opener-Policy" content="same-origin" />
+  <meta http-equiv="Cross-Origin-Embedder-Policy" content="require-corp" />
+  <meta http-equiv="Cross-Origin-Resource-Policy" content="same-origin" />
+  <meta http-equiv="Origin-Agent-Cluster" content="?1" />
+</head>
+<body>
+  <div class="container">
+    <h2>POS Bill Printing</h2>
+    <p>Click to print a sample bill to your configured POS printer.</p>
+
+    <label for="printerName">Printer name (optional, leave blank to use system default):</label>
+    <input id="printerName" placeholder="e.g., Xprinter XP-Q80I" />
+    <button id="refreshPrinters">Refresh Printers</button>
+    <div id="printers"></div>
+
+    <button id="printBillBtn">Print Bill</button>
+    <button id="printTestBtn">Test Print</button>
+    <button id="printSampleBtn">Print Sample Layout</button>
+
+    <h3>Sample Payload</h3>
+    <pre id="payload"></pre>
+    <div id="status"></div>
+  </div>
+</body>
+</html>
+
